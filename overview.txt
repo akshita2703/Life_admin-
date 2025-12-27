@@ -1,0 +1,96 @@
+User (Browser)
+   |
+   v
+EC2 (Node.js + Express)
+   |
+   v
+AWS RDS (PostgreSQL)
+   |
+   v
+CloudWatch (Scheduled Rule / Alarm)
+   |
+   v
+Lambda (Reminder Engine)
+   |
+   v
+SNS Topic
+   |
+   +--> Email / SMS
+   +--> App Notification
+
+
+How EACH AWS Service Is Used (Very Important)
+1️⃣ EC2 – Backend Server
+
+Runs:
+
+Node.js + Express API
+
+Authentication
+
+Dashboard APIs
+
+CRUD for life items
+
+Why EC2?
+
+Shows you can manage servers
+
+Security groups, ports, env vars
+
+Interviewers like this combo with Lambda
+
+2️⃣ AWS RDS (PostgreSQL) – Core Database
+
+Stores structured life data.
+
+Tables:
+
+users
+
+life_items
+
+reminders
+
+notification_logs
+
+Why RDS?
+
+Relational data
+
+Expiry dates & constraints
+
+Production-grade DB
+
+3️⃣ CloudWatch – Time-based Triggers
+
+This is where it becomes 🔥
+
+Uses:
+
+CloudWatch Event Rule (Cron)
+
+Runs every day at 9 AM
+
+(Optional) Metrics like:
+
+Pending reminders count
+
+Failed notifications
+
+CloudWatch triggers → Lambda
+
+
+4️⃣ Lambda – Reminder Engine
+
+This is the brain 🧠
+
+What it does:
+
+Fetch items expiring in next X days
+
+Decide reminder urgency
+
+Create reminder records
+
+Publish message to SNS
